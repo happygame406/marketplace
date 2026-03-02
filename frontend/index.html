@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маркетплейс</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Маркетплейс</h1>
+            <div class="auth-buttons">
+                <button onclick="showLoginForm()">Вход</button>
+                <button onclick="showRegisterForm()">Регистрация</button>
+                <button onclick="logout()" id="logoutBtn" style="display:none">Выход</button>
+            </div>
+            <div id="userInfo" class="user-info"></div>
+        </div>
+    </header>
+
+    <!-- Форма входа -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Вход</h2>
+            <form onsubmit="login(event)">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Пароль" required>
+                <button type="submit">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Форма регистрации -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Регистрация</h2>
+            <form onsubmit="register(event)">
+                <input type="text" id="regName" placeholder="Имя" required>
+                <input type="email" id="regEmail" placeholder="Email" required>
+                <input type="password" id="regPassword" placeholder="Пароль" required>
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- Фильтры и поиск -->
+        <div class="filters">
+            <input type="text" id="search" placeholder="Поиск товаров..." oninput="searchProducts()">
+            
+            <div class="price-filter">
+                <input type="number" id="minPrice" placeholder="Цена от" onchange="filterProducts()">
+                <input type="number" id="maxPrice" placeholder="Цена до" onchange="filterProducts()">
+            </div>
+            
+            <select id="sort" onchange="filterProducts()">
+                <option value="">Сортировка</option>
+                <option value="price_asc">Цена (по возрастанию)</option>
+                <option value="price_desc">Цена (по убыванию)</option>
+                <option value="name_asc">Название</option>
+            </select>
+        </div>
+
+        <!-- Список товаров -->
+        <div id="loading" class="loading">Загрузка...</div>
+        <div id="error" class="error" style="display:none"></div>
+        <div id="products" class="products-grid"></div>
+
+        <!-- Пагинация -->
+        <div class="pagination" id="pagination"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
